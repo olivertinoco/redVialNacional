@@ -1,0 +1,233 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B6162F18-2BB3-4D0A-9C79-2D9FE4C9C3E2}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ProyectoManttoMapa</RootNamespace>
+    <AssemblyName>ProyectoManttoMapa</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <Content Include="Icons\puente_ev_gray.svg" />
+    <Content Include="Icons\puente_ev_green.svg" />
+    <Content Include="Icons\puente_ev_red.svg" />
+    <Content Include="Icons\puente_ev_yellow.svg" />
+    <Content Include="Icons\radio.jpg" />
+    <Content Include="Icons\radio.png" />
+    <Content Include="Icons\radio11.png" />
+    <Content Include="Icons\Ripple-1.7s-36_green.svg" />
+    <Content Include="Icons\Ripple-1.7s-36_red.svg" />
+    <Content Include="Icons\Ripple-1.7s-36_yellow.svg" />
+    <Content Include="Icons\Ripple_yellow.svg" />
+    <Content Include="Images\Actualizar.png" />
+    <Content Include="Images\Cancelar.png" />
+    <Content Include="Images\Close.png" />
+    <Content Include="Images\Detalles.png" />
+    <Content Include="Images\Editar.png" />
+    <Content Include="Images\Eliminar.png" />
+    <Content Include="Images\FondoSigaZonal.png" />
+    <Content Include="Images\imgTileLayer\1satellite.jpg" />
+    <Content Include="Images\imgTileLayer\2hybrid.jpg" />
+    <Content Include="Images\imgTileLayer\3streets.jpg" />
+    <Content Include="Images\imgTileLayer\4topo.jpg" />
+    <Content Include="Images\imgTileLayer\5gray.jpg" />
+    <Content Include="Images\imgTileLayer\6dark-gray.jpg" />
+    <Content Include="Images\imgTileLayer\7ocean.jpg" />
+    <Content Include="Images\imgTileLayer\8osm.jpg" />
+    <Content Include="Images\Login.png" />
+    <Content Include="Images\Logo.png" />
+    <Content Include="Images\Logo_PVNx40.jpg" />
+    <Content Include="Images\Nuevo.png" />
+    <Content Include="Images\Print.png" />
+    <Content Include="Scripts\esri-leaflet.js" />
+    <Content Include="Scripts\General.js" />
+    <Content Include="Scripts\Inicio.js" />
+    <Content Include="Scripts\leaflet-src.js" />
+    <Content Include="Scripts\leaflet.geometryutil.js" />
+    <Content Include="Scripts\leaflet.js" />
+    <Content Include="Scripts\leaflet.markercluster.js" />
+    <Content Include="Scripts\leaflet.wms.js" />
+    <Content Include="Scripts\turf.min.js" />
+    <Content Include="Scripts\wise-leaflet-pip.js" />
+    <Content Include="Styles\assets\blur-gradient.svg" />
+    <Content Include="Styles\assets\forward-svgrepo-com.svg" />
+    <Content Include="Styles\assets\help.svg" />
+    <Content Include="Styles\assets\home.svg" />
+    <Content Include="Styles\assets\layers-minimalistic-svgrepo-com.svg" />
+    <Content Include="Styles\assets\logo-circle.png" />
+    <Content Include="Styles\assets\message.svg" />
+    <Content Include="Styles\assets\pvn.png" />
+    <Content Include="Styles\assets\pvn2.png" />
+    <Content Include="Styles\assets\settings.svg" />
+    <Content Include="Styles\assets\stats.svg" />
+    <Content Include="Styles\FuenteLetra.css" />
+    <Content Include="Styles\GeoProceso.css" />
+    <Content Include="Styles\images\layers-2x.png" />
+    <Content Include="Styles\images\layers.png" />
+    <Content Include="Styles\images\marker-icon-2x.png" />
+    <Content Include="Styles\images\marker-icon.png" />
+    <Content Include="Styles\images\marker-shadow.png" />
+    <Content Include="Styles\leaflet.css" />
+    <Content Include="Styles\Mapa.css" />
+    <Content Include="Styles\MarkerCluster.css" />
+    <Content Include="Styles\MarkerCluster.Default.css" />
+    <Content Include="Styles\preloader.css" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\MapaController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <Content Include=".editorconfig" />
+    <None Include="packages.config" />
+    <Content Include="Views\Mapa\Inicio.cshtml" />
+    <Content Include="Styles\woff\JTUQjIg1_i6t8kCHKm459WxRxC7mw9c.woff2" />
+    <Content Include="Styles\woff\JTUQjIg1_i6t8kCHKm459WxRxi7mw9c.woff2" />
+    <Content Include="Styles\woff\JTUQjIg1_i6t8kCHKm459WxRxy7mw9c.woff2" />
+    <Content Include="Styles\woff\JTUQjIg1_i6t8kCHKm459WxRyS7m.woff2" />
+    <Content Include="Styles\woff\JTUQjIg1_i6t8kCHKm459WxRzS7mw9c.woff2" />
+    <Content Include="Styles\woff\JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2" />
+    <Content Include="Styles\woff\JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2" />
+    <Content Include="Styles\woff\JTUSjIg1_i6t8kCHKm459Wlhyw.woff2" />
+    <Content Include="Styles\woff\JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2" />
+    <Content Include="Styles\woff\JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\librerias\General.Librerias.AccesoDatos\General.Librerias.AccesoDatos.csproj">
+      <Project>{a0063d0a-de05-441c-96e0-70f40e9fc9f3}</Project>
+      <Name>General.Librerias.AccesoDatos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\librerias\General.Librerias.CodigoUsuario\General.Librerias.CodigoUsuario.csproj">
+      <Project>{59f6df49-dfd0-4b89-b40b-b33bdfcdfd4d}</Project>
+      <Name>General.Librerias.CodigoUsuario</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>57402</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:57405/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31702.278
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProyectoRedVialNac", "ProyectoRedVialNac.csproj", "{B6162F18-2BB3-4D0A-9C79-2D9FE4C9C3E2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "General.Librerias.AccesoDatos", "..\librerias\General.Librerias.AccesoDatos\General.Librerias.AccesoDatos.csproj", "{A0063D0A-DE05-441C-96E0-70F40E9FC9F3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "General.Librerias.CodigoUsuario", "..\librerias\General.Librerias.CodigoUsuario\General.Librerias.CodigoUsuario.csproj", "{59F6DF49-DFD0-4B89-B40B-B33BDFCDFD4D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B6162F18-2BB3-4D0A-9C79-2D9FE4C9C3E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6162F18-2BB3-4D0A-9C79-2D9FE4C9C3E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6162F18-2BB3-4D0A-9C79-2D9FE4C9C3E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6162F18-2BB3-4D0A-9C79-2D9FE4C9C3E2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A0063D0A-DE05-441C-96E0-70F40E9FC9F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0063D0A-DE05-441C-96E0-70F40E9FC9F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0063D0A-DE05-441C-96E0-70F40E9FC9F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0063D0A-DE05-441C-96E0-70F40E9FC9F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{59F6DF49-DFD0-4B89-B40B-B33BDFCDFD4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59F6DF49-DFD0-4B89-B40B-B33BDFCDFD4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59F6DF49-DFD0-4B89-B40B-B33BDFCDFD4D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59F6DF49-DFD0-4B89-B40B-B33BDFCDFD4D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D712E3D7-D512-422D-9182-97C0148F377A}
+	EndGlobalSection
+EndGlobal

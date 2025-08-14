@@ -1,0 +1,835 @@
+﻿* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color:darkblue;
+    --text-color: black;
+    --bg-color: black;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Montserrat;
+}
+
+.fondo {
+    background-image: url('../Images/FondoSigaZonal.png');
+    background-size: cover;
+    display: inline-block;
+    width: 350px;
+    height:100vh;
+}
+
+.Titulo {
+    background-color: black;
+    color: white;
+    font-size: x-large;
+}
+
+.texto{
+    position:absolute;
+    width: 50px;
+    font-size:10px;
+}
+
+.leaflet-div-icon2 {
+    background: red;
+    border: 5px solid rgba(255,255,255,0.5);
+    color: blue;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 50%;
+    line-height: 30px;
+}
+
+/* Style the caret/arrow */
+.caret {
+    cursor: pointer;
+    color:white;
+    user-select: none; /* Prevent text selection */
+}
+
+/* Create the caret/arrow with a unicode, and style it */
+.caret::before {
+    content: "\25B6";
+    color: black;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+/* Rotate the caret/arrow icon when clicked on (using JavaScript) */
+.caret-down::before {
+    transform: rotate(90deg);
+}
+
+/* Hide the nested list */
+.nested {
+    display: none;
+}
+
+/* Show the nested list when the user clicks on the caret/arrow (with JavaScript) */
+.active {
+    display: block;
+}
+
+.puntero {
+    cursor: pointer;
+    color:white;
+    user-select: none; /* Prevent text selection */
+}
+
+.PopupContainer {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: 1500;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none;
+}
+
+.PopupWindow {
+    position: absolute;
+    left: 20%;
+    top: 10%;
+    width: 60%;
+    height: 650px;
+    z-index: 1001;
+    background-color: white;
+    border-color: #f35800;
+    border-style: solid;
+    border-width: medium;
+}
+
+.PopupWindow2 {
+    position: absolute;
+    left: 30%;
+    top: 50%;
+    width: 60%;
+    height: 650px;
+    z-index: 1001;
+    background-color: white;
+    border-color: #f35800;
+    border-style: solid;
+    border-width: medium;
+}
+
+.BarraTitulo {
+    height: 30px;
+    background-image: none,linear-gradient(to bottom,rgba(255,255,255,.15) 0,rgba(255,255,255,0) 100%);
+    background-color: #f35800;
+    border-color: #f85a00;
+    color: white;
+    /*nuevo*/
+    text-align: center;
+    line-height: 25px;
+    font-weight: bold;
+}
+
+.Icono {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.IconoMedio {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.IconoChico {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.Cuerpo {
+    padding: 0px;
+}
+
+.Fila {
+    clear: left;
+    width: 100%;
+    position: absolute;
+    top: 90%;
+    left: 3%;
+}
+
+.Ancho10 {
+    float: left;
+    width: 10%;
+}
+
+.Ancho20 {
+    float: left;
+    width: 20%;
+}
+
+.Ancho80 {
+    float: left;
+    width: 80%;
+}
+
+.Imagen {
+    width: 120px;
+    height: 100px;
+}
+
+.flex-parent {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.flex-child {
+    flex: 1 0 21%;
+    margin: 3px;
+}
+
+.img-layer {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/*PARA EL NAV VAR MENU PRINCIPAL*/
+/********************************/
+
+.nav {
+    background-color: var(--primary-color);
+    --grid-columnas-nav: max-content 0fr;
+    padding-left: 1px;
+    padding-right: 1px;
+    padding-bottom: 1px;
+    padding-top: 1px;
+}
+
+.nav__list {
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav__item {
+    display: grid;
+    color: var(--text-color);
+    align-items: center;
+    grid-template-columns: var(--grid-columnas-nav);
+    transition: grid-template-columns .3s;
+    border-radius: 5px;
+}
+
+.nav__item--down {
+    margin-top: auto;
+}
+
+.nav__item:hover {
+    cursor: pointer;
+    background-color: var(--bg-color);
+}
+
+.nav__item--user {
+    position: relative;
+    margin-top: 5px;
+}
+
+.nav__item--user::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    top: -5px;
+    background-color: var(--text-color);
+}
+
+.nav__figure {
+    padding: 0.5rem;
+}
+
+.nav__show {
+    overflow: hidden;
+}
+
+.nav__name--user {
+    padding-right: 1rem;
+    white-space: nowrap;
+}
+
+.nav__img {
+    width: 20px;
+}
+
+.nav__img--avatar {
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/********************************/
+
+.fixed-content {
+    left: 0;
+    top: 0;
+    position: fixed;
+    overflow-y: hidden;
+    overflow: auto;
+}
+
+/*.Pagina {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-weight: normal;
+    font-size: 11px;
+    background-image: linear-gradient(rgb(196, 3, 7) 0%, rgb(153, 3, 5) 44%, rgb(119, 3, 0) 100%);
+}
+.Pagina:Hover {
+    background: white;
+    color: darkred;
+    cursor: pointer;
+}*/
+
+.Zoom {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-weight: normal;
+    font-size: 11px;
+    background-image: linear-gradient(rgb(196, 3, 7) 0%, rgb(153, 3, 5) 44%, rgb(119, 3, 0) 100%);
+}
+
+
+.PopupContainer2 {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 104%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none;
+}
+
+.text-left-popup{
+    text-align:left !important;
+}
+
+.boton-cerrar-popup {
+    top: 30%;
+    margin-top: 10px;
+    padding: 2px 2px 0 2px;
+}
+
+:root {
+    --red: #db2828;
+    --black: #252a34;
+    --blackIntense: #080500;
+    --blue: #17375F;
+    --white: #ffffff;
+    --verdeClaro: #4fef1b;
+    --verdeOscuro: #079115;
+    --AzulPrincipal: #17375F;
+    --AzulSecundario: #011e38;
+    --doradoOscuro: #A77206;
+    --doradoBrillante: #fbab08;
+    --blanco: #fff;
+    --sombra-ppal: #242424;
+    --sombra-ppal-dorado: #D08F0B;
+    --sombra-sec: #3c3c3c;
+    --sombra-sec-dorado: #D08F0B;
+    --borde-negro: #FFFFFF50;
+    --borde-dorado: #D08F0B;
+    --rojoPrincipal: #CC0D1F;
+    --rojoSecundario: #Ff413f;
+    --rojoTerciario: #BC181E;
+    --rojoPDF: #F70606;
+    --moradoPrincipal: #a333c8;
+    --moradoSecundario: #f2711c;
+    --anaranjadoPrincipal: #f2680c;
+    --anaranjadoSecundario: #f79757;
+    --aliceBlueIntenso: #bde0ff;
+    --grisOscuro: #292929;
+    --grisOscuroBorde: #BDBDBD;
+    --grisHover: #d9d9d9;
+    --fondoPopup: #f8f7f7;
+}
+
+/*CSS param ALERTA*/
+.Overlay {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.8);
+z-index: 999;
+}
+
+.CustomAlert {
+display: none;
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+padding: 30px 50px 17px 45px;
+background-color: var(--white);
+color: var(--rojoPrincipal);
+/*box-shadow: 0px 0px 15px 3px #Bc061b, 5px 5px 15px rgba(0,0,0,0.35);*/
+border-radius: 5px;
+z-index: 1000;
+}
+
+.CustomAlert.show {
+display: block;
+height: 18%;
+}
+
+.CustomAlert.show #MensajeAlertHeader {
+color: var(--AzulSecundario);
+font-weight: bold;
+padding: 2px 0px 5px 0px;
+}
+
+.CustomAlert.show #MensajeAlertBody {
+color: var(--AzulSecundario);
+padding: 5px 0px 8px 0px;
+font-weight: bold;
+}
+
+.CustomAlert .CustonButton {
+text-align: center;
+height: 100%;
+width: 100%;
+}
+
+.CustomAlert .CustonButton button {
+margin-top: 10px;
+padding: 5px 10px;
+border-radius: 3px;
+cursor: pointer;
+}
+
+.CustomAlert .CustonButton button.accept {
+background-color: var(--AzulSecundario);
+border-radius: 5px;
+padding: 5px 0px 5px 0px;
+color: var(--blanco);
+width: 40%;
+height: 32%;
+border-style: none;
+transition: 0.5s;
+margin-right: 4px;
+}
+
+.CustomAlert .CustonButton button.accept:hover {
+    background-color: var(--AzulPrincipal);
+}
+
+.CustomAlert .CustonButton button.cancel {
+background-color: var(--rojoPrincipal);
+border-radius: 5px;
+padding: 5px 0px 5px 0px;
+color: var(--blanco);
+width: 40%;
+height: 32%;
+border-style: none;
+transition: 0.5s;
+}
+
+.CustomAlert .CustonButton button.cancel:hover {
+    background-color: var(--rojoSecundario);
+}
+
+.CustomAlert .CloseButton {
+position: absolute;
+top: 3px;
+right: 6px;
+font-weight: bold;
+cursor: pointer;
+font-size: 25px;
+}
+
+.CustomAlert .CloseButton #IconAlert:hover {
+color: var(--rojoSecundario);
+transition: 0.5s;
+}
+
+.PopupWindow_youtube {
+    position: fixed;
+    left: 20%;
+    top: 10%;
+    width: 60%;
+    height: 645px;
+    z-index: 1001;
+    background-color: white;
+    border-color: #f35800;
+    border-style: solid;
+    border-width: medium;
+}
+
+.videoYoutube {
+    width: 100%;
+    height:588px;
+}
+
+.iframe_video {
+    height: 600px;
+}
+
+.fijarTabla {
+    table-layout:fixed;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+}
+
+/**************************************************************************************************
+    CSS PARA LA GRILLA
+**************************************************************************************************/
+.Tabla {
+    width: 100%;
+}
+
+.TablaPrincipal {
+    background-color: var(--grisHover);
+    border-radius: 5px;
+}
+
+.FilaCabecera {
+    color: white;
+    font-weight: normal;
+    font-size: 9px;
+    background-color: var(--AzulSecundario);
+}
+
+.FilaSeleccionada {
+    color: var(--blackIntense);
+    font-weight: bold;
+    font-size: 11px;
+    background-color: var(--grisHover);
+}
+
+.FilaDatos {
+    background-color: white;
+    /*color: #363636;*/
+    font-weight: normal;
+    font-size: 11px;
+    background-image: none;
+    cursor: pointer;
+}
+
+    .FilaDatos:hover {
+        color: white;
+        font-weight: normal;
+        font-size: 11px;
+        background-color: var(--AzulSecundario);
+    }
+
+.BotonGrilla {
+    width: 90px;
+    background: #409fff;
+    border: 1px solid #409fff;
+    border-radius: 1.25em;
+    box-sizing: border-box;
+    font-size: 1em;
+    font-weight: 500;
+    height: 2em;
+    transition: border-color .2s cubic-bezier(.77,0,.175,1),background-color .2s cubic-bezier(.77,0,.175,1),color .2s cubic-bezier(.77,0,.175,1);
+}
+
+    .BotonGrilla:hover {
+        cursor: pointer;
+        background: white;
+        color: blue;
+    }
+
+.Panel {
+    border-radius: 5%;
+    width: 1000px;
+    height: 500px;
+    background-color: white;
+    overflow-y: auto;
+}
+
+.Ancho5 {
+    float: left;
+    width: 10%;
+}
+
+.Ancho10 {
+    float: left;
+    width: 10%;
+}
+
+.Ancho20 {
+    float: left;
+    width: 20%;
+    text-align: right;
+    padding: 5px 10px 0px 0px;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+.Ancho30 {
+    float: left;
+    width: 30%;
+    text-align: right;
+    padding-right: 20px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.Ancho40 {
+    float: left;
+    width: 40%;
+}
+
+.Ancho80 {
+    float: left;
+    width: 60%;
+}
+
+    .Ancho80 input[type="text"] {
+        background-color: white;
+        outline: none;
+        border-radius: 5px;
+        padding-left: 10px;
+        font-size: 11px;
+        border-color: var(--grisOscuroBorde);
+        height: 16px;
+    }
+
+
+
+        .Ancho80 input[type="text"]:hover {
+            background: var(--grisHover);
+        }
+
+    .Ancho80 select[name="cbo"] {
+        /*    background-color: white;*/
+        background: var(--grisOscuroBorde);
+        outline: none;
+        border-radius: 5px;
+        padding: 2px 0px 2px 6px;
+        border-style: outset;
+        font-size: 11px;
+        /*border: 2px solid var(--grisOscuroBorde);*/
+        height: 23px;
+        color: black;
+    }
+
+        .Ancho80 select[name="cbo"]:hover {
+            background: var(--grisHover);
+        }
+
+
+
+
+
+
+
+.Izquierda {
+    text-align: left;
+    height: 25px;
+    font-size: 10px;
+}
+
+.Derecha {
+    text-align: right;
+    height: 25px;
+    font-size: 10px;
+}
+
+.Derecha {
+    text-align: right;
+}
+
+.Centro {
+    text-align: center;
+}
+
+.Fila {
+    clear: left;
+    padding: 4px 0px 0px 2px
+}
+
+.Cabecera {
+    width: 90%;
+}
+
+.BotonL {
+    background: var(--rojoPrincipal);
+    color: white;
+    padding: 8px 5px 8px 5px;
+    border: none;
+    width: 150px;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 12px;
+    transition: 0.5s;
+    outline: none;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+    .BotonL:hover {
+        background: var(--rojoSecundario);
+    }
+
+
+.BotonImprimir {
+    background: var(--AzulSecundario);
+    color: white;
+    padding: 8px 5px 8px 5px;
+    border: none;
+    width: 150px;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 12px;
+    transition: 0.5s;
+    outline: none;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+    .BotonImprimir:hover {
+        background: var(--AzulPrincipal);
+    }
+
+.Enlace {
+    color: var(--white);
+    cursor: pointer;
+}
+
+    .Enlace:hover {
+        color: var(--borde-dorado);
+        cursor: pointer;
+    }
+
+.Pagina {
+    width: 32px;
+    height: 28px;
+    color: var(--AzulSecundario);
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-right: 3px;
+    border: 1px solid;
+}
+
+    .Pagina:Hover {
+        cursor: pointer;
+        background: var(--grisHover);
+    }
+
+.PaginaSeleccionada {
+    width: 32px;
+    height: 28px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 12px;
+    color: white;
+    background-color: var(--rojoPrincipal);
+    margin-right: 3px;
+    border: 1px solid;
+}
+
+.FilaSeleccionada input[type="Text"] {
+    background-color: aliceblue;
+    color: var(--AzulSecundario);
+    font-size: 10px;
+    padding: 2px 0px 2px 5px;
+    border-radius: 25px;
+    outline: none;
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+.Mensaje {
+    font-weight: bold;
+    color: var(--red);
+    font-size: 11px;
+    padding: 15px 0 0;
+}
+
+.mensaje {
+    background-color: white;
+    color: var(--AzulSecundario);
+    font-size: 11px;
+    padding: 10px 0px 10px 20px;
+    border-radius: 5px;
+    outline: none;
+    font-weight: bold;
+    margin: 10px 0px 0px 0px;
+    border: 1px solid;
+}
+
+.Titulo {
+    background-color: var(--grisHover);
+    color: var(--AzulSecundario);
+    font-size: 20px;
+    font-weight: bold;
+    padding: 10px 0px 10px 20px;
+    outline: none;
+    border-radius: 5px;
+    margin: 0px 0px 10px 0px;
+    border: 1px solid;
+}
+
+.Subtitulo {
+    background-color: white;
+    color: var(--AzulSecundario);
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 0px 10px 20px;
+    outline: none;
+    border-radius: 5px;
+    border: 1px solid;
+}
+
+.PaginaSeleccionada {
+    width: 32px;
+    height: 28px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 12px;
+    color: white;
+    background-color: var(--rojoPrincipal);
+    margin-right: 3px;
+    border: 1px solid;
+}
+
+.TablaPrincipal select[id="cboPaginarvn"] {
+    background-color: white;
+    color: var(--AzulSecundario);
+    font-size: 9px;
+    padding: 7px 0px 7px 6px;
+    border-radius: 6px;
+    outline: none;
+    border: 1px solid;
+}
+
+.capaPrincipal {
+    z-index: 2500;
+}
+
+ul::marker {
+    content: "";
+}
+
+li::marker{
+    content:"";
+}

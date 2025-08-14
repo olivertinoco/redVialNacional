@@ -1,0 +1,514 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Inicio</title>
+    <link href="~/Styles/leaflet.css" rel="stylesheet" />
+    <link href="~/Styles/GeoProceso.css?v=1.004" rel="stylesheet" />
+    <link href="~/Styles/Mapa.css?v=1.004" rel="stylesheet" />
+    <link href="~/Styles/FuenteLetra.css" rel="stylesheet" />
+    <link href="~/Styles/preloader.css" rel="stylesheet" />
+    <link href="~/Styles/MarkerCluster.css" rel="stylesheet" />
+    <link href="~/Styles/MarkerCluster.Default.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+<body>
+    <div id="divLoginMapa" class="divLogin" style="display:none">
+        <div class="header__content">
+            <h1 class="header__content__heading">Iniciar sesión</h1>
+            <p class="header__content__subheading ">Ingrese sus credenciales de Dominio</p>
+        </div>
+        <div class="login__form">
+            <div class="form__input--floating mt-24">
+                <input id="username" name="session_key" type="text" placeholder="Email" class="R form__input--txt">
+                <label class="form__label--floating" for="username" aria-hidden="true"></label>
+            </div>
+            <div class="form__input--floating mt-24">
+                <input id="password" name="session_key" type="password" placeholder="Password" class="R form__input--txt">
+                <label class="form__label--floating" for="password" aria-hidden="true"></label>
+            </div>
+            <div style="min-height:50px;"></div>
+            <div class="login__form_action_container ">
+                <button id="btnLoginMenu" class="btn__primary--large from__button--floating" data-litms-control-urn="login-submit" aria-label="Iniciar sesión">
+                    Iniciar sesión
+                </button>
+            </div>
+            <div style="min-height:20px;"></div>
+            <div error-for="username" id="error-for-username" class="form__label--error" style="display:none">
+                <span id="spnValida"></span>
+            </div>
+        </div>
+        <div class="join-now">
+            <a href="#" class="btn__tertiary--medium" id="join_now" data-litms-control-urn="login_join_now" data-cie-control-urn="join-now-btn">
+                Cerrar
+            </a>
+        </div>
+    </div>
+    <div id="divAyudaBuscaFinal" class="PopupContainer capaPrincipal" style="overflow:auto;">
+        <div id="divAyudaBusca" class="divAyudaBusca PopupWindow2">
+            <nav id="navLogin" class="navIngreso2">
+                <a href="#" class="btn__tertiary--medium" id="tituloAyuda" style="text-decoration:none" data-litms-control-urn="login_join_now" data-cie-control-urn="join-now-btn">
+                </a>
+                <a href="#" class="btn__tertiary--medium" id="nombreTitAyuda" style="text-decoration:none;font-weight:bold" data-litms-control-urn="login_join_now" data-cie-control-urn="join-now-btn">
+                </a>
+                <a href="#" class="btn__tertiary--medium" id="closeAyuda" style="text-decoration:none" data-litms-control-urn="login_join_now" data-cie-control-urn="join-now-btn">
+                    Cerrar
+                </a>
+            </nav>
+            <div id="divGrillaBusca" class="FilaGrilla"></div>
+        </div>
+    </div>
+    <div id="divPrueba" class="clsPrueba" style="display:none">
+        <div class="cabeza">
+            <span id="titulo-cab"></span><i id="icon-close-gral" class="icon-close-gral"></i>
+        </div>
+        <div id="ulMenuDatos" class="fondo" style="display:none">
+            <div>
+                <label id="lblEstilosMapas" style="display:none">ESTILOS DE MAPAS</label>
+                <div style="height: 5px"></div>
+                <div>
+                    <div class="flex-parent" style="height: 45%;background-color:whitesmoke">
+                        <div class="flex-child" onclick="onChangeBaseMap('satellite');">
+                            <img class="img-layer" src="~/Images/imgTileLayer/2hybrid.jpg" />
+                        </div>
+                        <div class="flex-child" onclick="onChangeBaseMap('hybrid');">
+                            <img class="img-layer" src="~/Images/imgTileLayer/1satellite.jpg" />
+                        </div>
+                        <div class="flex-child" onclick="onChangeBaseMap('streets');">
+                            <img class="img-layer" src="~/Images/imgTileLayer/3streets.jpg" />
+                        </div>
+                        <div class="flex-child" onclick="onChangeBaseMap('topo');">
+                            <img class="img-layer" src="~/Images/imgTileLayer/4topo.jpg" />
+                        </div>
+                    </div>
+                    <div class="flex-parent" style="height: 45%;background-color:whitesmoke">
+                        <div class="flex-child" onclick="onChangeBaseMap('gray');">
+                            <img class="img-layer" src="~/Images/imgTileLayer/5gray.jpg" />
+                        </div>
+                        <div class="flex-child" onclick="onChangeBaseMap('dark-gray');">
+                            <img class="img-layer" src="~/Images/imgTileLayer/6dark-gray.jpg" />
+                        </div>
+                        <div class="flex-child" onclick="onChangeBaseMap('oceans');">
+                            <img class="img-layer" src="~/Images/imgTileLayer/7ocean.jpg" />
+                        </div>
+                        <div class="flex-child" onclick="onChangeBaseMap('osm');">
+                            <img class="img-layer" src="~/Images/imgTileLayer/8osm.jpg" />
+                        </div>
+                    </div>
+                </div>
+                <div style="height: 5px"></div>
+            </div>
+            <div id="divMenu" style="font-size:12px;overflow-y:scroll;height:70vh"></div>
+        </div>
+        <div id="divShape" style="background-color:whitesmoke;display:none;height:70vh;overflow:auto; ">
+            <div style="padding: 10px 10px">
+                <label id="lblconversionCADGis" style="display:none">CONVERSION CAD-GIS AREAS AFECTADAS:</label>
+                <div class="navbar" style="font-size:12px;height:10%">
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            SELECCIONE
+                            <i class="fa fa-caret-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a id="a1FldSingle" href="#">ARCHIVOS INDIVIDUALES</a>
+                            <a id="a2KeyPlane" href="#">PLANOS CLAVE</a>
+                            <a id="a3ThemeComp" href="#">TEMATICAS COMPLEMENTARIAS</a>
+                        </div>
+                    </div>
+                </div>
+                <div id="divFldSingle" style="padding:15px;display:inline" class="flex-container">
+                    <div style="padding-block: 0.5px" class="list-group-item">
+                        <label><span id="spnfldSingle" style="font-weight:bold">ARCHIVOS INDIVIDUALES</span></label>
+                    </div>
+                    <div style="padding-block:10px" class="list-group-item">
+                        <label>Selecciona Archivos a Subir</label><br>
+                        <input id="fupArchivos" type="file" multiple /><br>
+                        <select id="lstArchivos" size="5" style="width:200px"></select>
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label>Nombre Capa Area Afectada</label><br>
+                        <input id="txtCapa" type="text" maxlength="200" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label>Codigo PFIS</label><br>
+                        <input id="txtPFIS" type="text" style="width:100px" maxlength="50" class="N" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label for="cboTipoGeo">Tipo Geometria</label><br>
+                        <select id="cboTipoGeo" name="cboTipoGeo">
+                            <option value="0" selected>POLILINEA</option>
+                            <option value="1">POLIGONO</option>
+                        </select>
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label for="cboSisRef">Sistema de Referencia</label><br>
+                        <select id="cboSisRef" name="cboSisRef">
+                            <option value="32717" selected>UTM 17 SUR - WGS84</option>
+                            <option value="32718">UTM 18 SUR - WGS84</option>
+                            <option value="32719">UTM 19 SUR - WGS84</option>
+                        </select>
+                    </div>
+                    <div style="padding-block:20px;text-align:center" class="list-group-item">
+                        <button id="btnProcesar" style="width:100px" class="el-button">procesar</button>
+                    </div>
+                </div>
+                <div id="divKeyPlane" style="padding:15px;display:none;width:325px;height:85vh;overflow-y:scroll" class="flex-container">
+                    <div style="padding-block: 0.5px" class="list-group-item">
+                        <label><span id="spnkeyPlane"></span></label>
+                    </div>
+                    <div style="padding-block:10px" class="list-group-item">
+                        <label>Selecciona Archivos a Subir</label><br>
+                        <input id="fupKeyPlane" type="file" multiple /><br>
+                        <select id="lstKeyPlane" size="5" style="width:200px"></select>
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label>Nombre Capa<br />Area Afectada</label><br>
+                        <input id="txtCapaKeyPlane" type="text" maxlength="200" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label for="cboTipoGeo2">Tipo Geometria</label><br>
+                        <select id="cboTipoGeo2" name="cboTipoGeo">
+                            <option value="0" selected>POLILINEA</option>
+                            <option value="1">POLIGONO</option>
+                        </select>
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label>Nombre Capa<br />codigo Afectacion</label><br>
+                        <input id="txtCapaKeyPlane2" type="text" maxlength="200" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label>Codigo PFIS</label><br>
+                        <input id="txtPFISKeyPlane" type="text" style="width:100px" maxlength="50" class="N" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label>Distancia area afectada<br />codigo afectacion</label><br>
+                        <input id="txtDisKeyPlane" type="text" style="width:100px" maxlength="50" class="N" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label for="cboSisRef2">Sistema de Referencia</label><br>
+                        <select id="cboSisRef2" name="cboSisRef">
+                            <option value="32717" selected>UTM 17 SUR - WGS84</option>
+                            <option value="32718">UTM 18 SUR - WGS84</option>
+                            <option value="32719">UTM 19 SUR - WGS84</option>
+                        </select>
+                    </div>
+                    <div style="padding-block:20px;text-align:center" class="list-group-item">
+                        <button id="btnProKeyPlane" style="width:100px" class="el-button">procesar</button>
+                    </div>
+                </div>
+                <div id="divThemeComp" style="padding: 15px; display: none; width: 325px; height: 85vh; overflow-y: scroll" class="flex-container">
+                    <div style="padding-block: 0.5px" class="list-group-item">
+                        <label><span id="spnThemeComp"></span></label>
+                    </div>
+                    <div style="padding-block:10px" class="list-group-item">
+                        <label>Selecciona Archivos a Subir</label><br>
+                        <input id="fupThemeComp" type="file" multiple /><br>
+                        <select id="lsThemeComp" size="5" style="width:200px"></select>
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label id="lab1">Nombre Capa Area Matriz</label><br>
+                        <input id="txtCapaMaThemeComp" type="text" maxlength="200" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label id="lab2">Nombre Capa Label<br>Codigo Area Matriz</label><br>
+                        <input id="txtLabMaThemeComp" type="text" maxlength="200" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label id="lab3">Nombre Capa Eje Via</label><br>
+                        <input id="txtEjeThemeComp" type="text" maxlength="200" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label id="lab4">Nombre Capa<br>Derecho de Via</label><br>
+                        <input id="txtDerViThemeComp" type="text" maxlength="200" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label id="lab5">Nombre Capa Estacas</label><br>
+                        <input id="txtEstacaThemeComp" type="text" maxlength="200" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label id="lab6">Nombre Capa Progresivas</label><br>
+                        <input id="txtProgThemeComp" type="text" maxlength="200" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label id="lab7">Distancia label Progresivas</label><br>
+                        <input id="txtDisThemeComp" type="text" style="width:100px" maxlength="50" class="N" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label id="lab8">Codigo PFIS</label><br>
+                        <input id="txtPFISThemeComp" type="text" style="width:100px" maxlength="50" class="NN" />
+                    </div>
+                    <div style="padding-block: 10px" class="list-group-item">
+                        <label for="cboSisRef3">Sistema de Referencia</label><br>
+                        <select id="cboSisRef3" name="cboSisRef">
+                            <option value="32717" selected>UTM 17 SUR - WGS84</option>
+                            <option value="32718">UTM 18 SUR - WGS84</option>
+                            <option value="32719">UTM 19 SUR - WGS84</option>
+                        </select>
+                    </div>
+                    <div style="padding-block:20px;text-align:center" class="list-group-item">
+                        <button id="btnProThemeComp" style="width:100px" class="el-button">procesar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="divBuscaCoordenada" style="background-color:whitesmoke;display:none;width:325px;overflow:auto">
+            <div>
+                <div style="padding:15px">
+                    <label id="lblbuscaCoorde" style="display:none">BUSQUEDA DE COORDENADAS:</label>
+                    <div class="navbar" style="font-size:12px;height:10%">
+                        <div class="dropdown">
+                            <button class="dropbtn">
+                                SELECCIONE
+                                <i class="fa fa-caret-down"></i>
+                            </button>
+                            <div class="dropdown-content">
+                                <a id="a1Geometria" href="#">Buscar Coordenadas Geograficas</a>
+                                <a id="a2Grados" href="#">Buscar Coordenadas Grados/Min/Seg</a>
+                                <a id="a3Utms" href="#">Buscar Coordenadas UTM</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="divA1Geometria" style="display:inline" class="flex-container">
+                        <div class="list-group-item">
+                            <label style="font-weight:bold">Buscar Coordenadas Geograficas</label><br><br>
+                            <label>Geom</label><br>
+                            <div style="padding-block:10px" class="btn-group">
+                                <input id="txtLatGeom" type="text" placeholder="latitud" style="width:100px;margin:4px;padding:5px" maxlength="50" class="NN" />
+                                <input id="txtLngGeom" type="text" placeholder="longitud" style="width:100px;margin:4px;padding:5px" maxlength="50" class="NN" />
+                            </div>
+                            <div style="padding-block:20px;text-align:center">
+                                <button id="btnGradGreom" style="width:20%" class="el-button"><i class="icon-search"></i></button>
+                                <button id="btnGradDele" style="width:20%" class="el-button"><i class="icon-delete"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="divA2Grados" style="display:none;width:325px;height:75vh;scroll" class="flex-container">
+                        <div class="list-group-item">
+                            <label style="font-weight:bold">Buscar Coordenadas Grados/Min/Seg</label><br><br>
+                            <label>Latitud</label>
+                            <div class="btn-group">
+                                <input id="txtLatGrados" type="text" placeholder="grados" style="width:60px;margin:4px;padding:5px" maxlength="50" class="N" />
+                                <input id="txtLatMinutos" type="text" placeholder="minutos" style="width:60px;margin:4px;padding:5px" maxlength="50" class="N" />
+                                <input id="txtLatSegundos" type="text" placeholder="segundos" style="width:60px;margin:4px;padding:5px" maxlength="50" class="N" />
+                                <label for="rbnLatSur" style="margin:4px;padding:5px"><input id="rbnLatSur" type="radio" name="LatHemisferio" checked />Sur</label>
+                                <label for="rbnLatNorte" style="margin:4px;padding:5px"><input id="rbnLatNorte" type="radio" value="norte" name="LatHemisferio" />Norte</label>
+                            </div>
+                            <label>Longitud</label>
+                            <div class="btn-group">
+                                <input id="txtLngGrados" type="text" placeholder="grados" style="width:60px;margin:4px;padding:5px" maxlength="50" class="N" />
+                                <input id="txtLngMinutos" type="text" placeholder="minutos" style="width:60px;margin:4px;padding:5px" maxlength="50" class="N" />
+                                <input id="txtLngSegundos" type="text" placeholder="segundos" style="width:60px;margin:4px;padding:5px" maxlength="50" class="N" />
+                                <label for="rbnLngOeste" style="margin:4px;padding:5px"><input id="rbnLngOeste" type="radio" name="LngHemisferio" checked />Oeste</label>
+                                <label for="rbnLngEste" style="margin:4px;padding:5px"><input id="rbnLngEste" type="radio" name="LngHemisferio" />Este</label>
+                            </div>
+                            <div style="padding-block:20px;text-align:center">
+                                <button id="btnGradMinSeg" style="width:20%" class="el-button"><i class="icon-search"></i></button>
+                                <button id="btnGradMinSegDele" style="width:20%" class="el-button"><i class="icon-delete"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="divA3Utms" style="display:none" class="flex-container">
+                        <div class="list-group-item">
+                            <label style="font-weight:bold">Buscar Coordenadas UTM</label><br><br>
+                            <label>Coordenadas UTM</label><br>
+                            <div class="btn-group">
+                                <input id="txtUtmEste" type="text" placeholder="este" style="width:100px;margin:4px;padding:5px" maxlength="50" class="N" />
+                                <input id="txtUtmNorte" type="text" placeholder="norte" style="width:100px;margin:4px;padding:5px" maxlength="50" class="N" />
+                                <select id="cboUtmZona" title="Zona escoger">
+                                    <option value="17">17 Sur</option>
+                                    <option value="18">18 Sur</option>
+                                    <option value="19">19 Sur</option>
+                                </select>
+                            </div>
+                            <div style="padding-block:20px;text-align:center">
+                                <button id="btnUTM" style="width:20%" class="el-button"><i class="icon-search"></i></button>
+                                <button id="btnUTMDele" style="width:20%" class="el-button"><i class="icon-delete"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="padding-block:20px;text-align:center">
+                <span id="spnCoordenadas" data-lat="" data-lng=""></span>
+            </div>
+        </div>
+        <div id="divAdminCapas" style="background-color:whitesmoke;display:none;overflow:auto">
+            <div>
+                <div class="clsAdminCapas">
+                    <div>
+                        <label id="lblAdminCapas" style="display:none">GESTIONAR LAS CAPAS CARGADAS:</label>
+                        <div class="flex-container">
+                            <h4 class="btn-group">
+                                <button id="componentAddLayer" class="el-button1" style="width:80%">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
+                                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"></path>
+                                    </svg>
+                                    <span>Agregar Capas</span>
+                                </button>
+                                <button id="bntShortcut" class="el-button" style="width:20%;">
+                                    <i class="icon-shortcut"></i>
+                                </button>
+                            </h4>
+                        </div>
+                        <div id="divShortCut" style="display:none">
+                            <div id="divContentShtCut" class="list-group-item"></div>
+                            <div>
+                                <button id="btnLimpiarCapa" class="el-button" style="width:20%;">
+                                    <i class="icon-delete"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="divConBusqueda" style="display:none">
+                            <div id="divConBusquedaSpace" class="list-group-item"></div>
+                            <div>
+                                <button id="btnCerrarBuscar" class="el-button" style="width:20%;">
+                                    <i class="icon-logout"></i>
+                                </button>
+                                <button id="btnDeleteGrupoCapa" class="el-button" style="width:20%;">
+                                    <i class="icon-delete"></i>
+                                </button>
+                                <button id="btnBuscar" class="el-button" style="width:20%;">
+                                    <i class="icon-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="divGrupoGesCapas" class="list-group"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="divExtraData" style="background-color:whitesmoke;display:none">
+            <div style="padding: 10px 10px">
+                <label id="lblexportShape" style="display:none">EXTRACCION DE DATOS:</label>
+                <div id="divExtSeleccion" style="padding:15px;display:inline" class="flex-container">
+                    <div style="padding-block: 0.5px" class="list-group-item">
+                        <label>Seleccione: <select id="cboExtSeleccion"><option value="0" selected>EL AREA DE INTERES</option><option value="1">LA CAPA A DESCARGAR</option></select></label>
+                    </div>
+                </div>
+                <div id="divExtraDataArea2" style="padding:5px;display:inline" class="flex-container">
+                    <div style="padding-block:10px;text-align:center" class="list-group-item">
+                        <button id="btnExtCirculo" style="width:20%" data-tipo="C" title="Dibujar un circulo" class="el-button"><i class='icon-circle'></i></button>
+                        <button id="btnExtTriang" style="width: 20%" data-tipo="T" title="Dibujar un triangulo" class="el-button"><i class='icon-triangle'></i></button>
+                        <button id="btnExtRectan" style="width: 20%" data-tipo="R" title="Dibujar un rectangulo" class="el-button"><i class='icon-rectangle'></i></button>
+                        <button id="btnExtPoligo" style="width: 20%" data-tipo="P" title="Dibujar un poligono" class="el-button"><i class='icon-polygon2'></i></button>
+                        <button id="btnExtLibre" style="width: 20%" data-tipo="L" title="Dibujo libre..." class="el-button"><i class='icon-select'></i></button>
+                    </div>
+                    <div style="padding-block:10px;text-align:center" class="list-group-item">
+                        <button id="btnExtLimpia" style="width:100%" data-tipo="X" title="Limpiar canva" class="el-button"><i class='icon-delete'></i></button>
+                    </div>
+                </div>
+                <div id="divEscogeCapaDown2" style="padding:15px;display:none" class="flex-container">
+                    <div style="padding-block: 1.5px" class="list-group-item">
+                        <select id="cboEscogeCapaDown" style="width:200px" size="10"></select>
+                    </div>
+                </div>
+                <div id="divExtraDataCapa" style="padding:15px;display:inline" class="flex-container">
+                    <div style="padding-block: 0.5px" class="list-group-item">
+                        <label>Especifique el formato de descarga:</label>
+                        <select id="cboEscogeTipoDato">
+                            <option value="0" selected>ShapeFile - SHP - .shp</option>
+                            <option value="1">File GeoPackage - GPKG - .gpkg</option>
+                            <option value="2">File Excel - XLSX - .xlsx</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="padding-block:20px;text-align:center" class="list-group-item">
+                    <button id="btnExtDescarga" style="width:100px" class="el-button">Descargar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="divMapa" class="Mapa" style="width:100vw;height:100vh">
+        <nav id="navLogin" class="navIngreso">
+            <div>
+                <span id="spnTextLoginDatos"></span>
+            </div>
+            <div>
+                <button id="btnLogin" class="c-pwa-site-account-menu__link c-pwa-site-account-menu__link--unauthenticated o-pwa-button-link" style="border-width:0px">
+                    <span id="spnIconLogin" class="icon-menu-login c-pwa-site-account-menu__icon"></span>
+                    <span id="spnTextLogin" class="c-pwa-site-account-menu__text">Log in</span>
+                </button>
+            </div>
+        </nav>
+        <div style="margin: 0 0.4rem">
+            <div id="divLegendContent" class="css__legend-02">
+                <label id="lblLegend002" style="background:black;color:white;">LEYENDA</label>
+            </div>
+            <div id="divFooterGrupo" class="footerGrupo">
+                <div id="dvDatoLegend" style="padding: 0.8rem; min-width: 50vw"></div>
+                <div id="dvEstadistica" style="min-width:50vw"></div>
+            </div>
+        </div>
+    </div>
+    <div id="divPopupContainer" class="PopupContainer">
+        <div id="divPopupWindow" class="PopupWindow">
+            <div id="divBarra" class="BarraTitulo">
+                <span id="spnBarraTitulo">MAPA INTERACTIVO</span>
+                <img id="btnCerrar" src="~/Images/Close.png" class="IconoMedio" style="top:-30px;left:-30px;float:right" title="Cerrar Ventana" />
+            </div>
+            <div id="divPopup" class="Cuerpo" style="height:95.6%">
+                <img class="responsive_img" id="imgPreview" width="100%" height="100%" />
+            </div>
+            <div class="Fila Centro">
+                <div id="divPaginar" style="float:left"></div>
+                @*<div id="divZoom" style="float:right">
+                        <button id="divZoomMas" class="Zoom">+</button>
+                        <button id="divZoomMenos" class="Zoom">-</button>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+    <div id="divPopupContainerVideo" class="PopupContainer" style="overflow-y: scroll;">
+        <div id="divPopupWindowVideo" class="PopupWindow_youtube">
+            <div id="divBarraVideo" class="BarraTitulo">
+                <span id="spnBarraTituloVideo">MAPA INTERACTIVO</span>
+                <img id="btnCerrarVideo" src="~/Images/Close.png" class="IconoMedio" style="top:-30px;left:-30px;float:right" title="Cerrar Ventana" />
+            </div>
+            <div id="divPopupVideo" class="Cuerpo" style="height:630px">
+                <div>
+                    <select id="cboVideo" width="300"></select>
+                </div>
+                <iframe id="ifrVideo" src="" title="streaming PVN" class="videoYoutube"></iframe>
+            </div>
+        </div>
+    </div>
+    <div id="divPopupContainerGesCapas" class="PopupContainer capaPrincipal" style="overflow:auto;">
+        <div id="divPopupWindowGesCapas" class="PopupWindow">
+            <div id="divBarraGesCapas" class="BarraTitulo">
+                <span id="spnBarraTituloGesCapas">GESTION DE CAPAS</span>
+                <img id="btnCerrarGesCapas" src="~/Images/Close.png" class="IconoMedio" style="top:-30px;left:-30px;float:right" title="Cerrar Ventana" />
+            </div>
+            <div id="divPopupGesCapas" class="Cuerpo" style="height:50vh;overflow-y:scroll">
+                <div id="divBotonesGesCapas"></div>
+                <div id="divTabsGesCapas"></div>
+            </div>
+        </div>
+    </div>
+    <div id="divContainerMensaje" class="PopupContainer">
+        <div id="divMensaje" style="font-size:50px"></div>
+        <div class="preloader">
+            <div id="loader-wrapper">
+                <div id="loader"></div>
+            </div>
+            <img class="logo-preloading position-absolute  wow flash animated" data-wow-delay="300ms" data-wow-iteration="infinite" data-wow-duration="5s" src="~/Styles/assets/logo-circle.png">
+        </div>
+        @*<div class="ring">
+                Procesando ...
+                <span></span>
+            </div>*@
+    </div>
+    <div id="divAlerta"></div>
+    <input id="hdfRaiz" type="hidden" value='@Url.Content("~")' />
+    <script src="~/Scripts/leaflet-src.js"></script>
+    <script src="~/Scripts/esri-leaflet.js"></script>
+    <script src="~/Scripts/leaflet.wms.js"></script>
+    <script src="~/Scripts/leaflet.geometryutil.js"></script>
+    <script src="~/Scripts/wise-leaflet-pip.js"></script>
+    <script src="~/Scripts/leaflet.markercluster.js"></script>
+    <script src="~/Scripts/turf.min.js"></script>
+    <script src="https://js.arcgis.com/4.29/init.js"></script>
+    <script src="~/Scripts/General.js?v=1.006"></script>
+    <script src="~/Scripts/Inicio.js?v=1.006"></script>
+</body>
+</html>
